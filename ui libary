@@ -1,0 +1,99 @@
+-- Obsidian UI Library (based on your request)
+local Library = loadstring(game:HttpGet("https://luminon.top/Library-obfuscated.lua"))()
+
+-- Safety for some exploits
+require = missing("function", require)
+cloneref = missing("function", cloneref, function(...) return ... end)
+
+local repo = "http://luminon.top/obsidian/"
+local ThemeManager = loadstring(game:HttpGet(repo .. "Addons/ThemeManager.lua"))()
+local SaveManager = loadstring(game:HttpGet(repo .. "Addons/SaveManager.lua"))()
+
+-- ==================== CREATE WINDOW ====================
+local Window = Library:CreateWindow({
+    Title = "Your Script Name",           -- Change this
+    Center = true,
+    AutoShow = true,
+})
+
+-- ==================== CREATE TABS ====================
+local Tabs = {
+    Main = Window:AddTab("Main"),
+    Settings = Window:AddTab("Settings")
+}
+
+-- ==================== MAIN TAB EXAMPLE ====================
+local MainSection = Tabs.Main:AddLeftGroupbox("Main Features")   -- or :AddRightGroupbox()
+
+MainSection:AddButton({
+    Text = "Click Me",
+    Func = function()
+        print("Button clicked!")
+    end
+})
+
+MainSection:AddToggle("MyToggle", {
+    Text = "Enable Something",
+    Default = false,
+    Tooltip = "This is a tooltip",
+    Callback = function(Value)
+        print("Toggle changed to:", Value)
+    end
+})
+
+MainSection:AddSlider("MySlider", {
+    Text = "Speed Value",
+    Default = 50,
+    Min = 0,
+    Max = 100,
+    Rounding = 0,
+    Callback = function(Value)
+        print("Slider:", Value)
+    end
+})
+
+MainSection:AddDropdown("MyDropdown", {
+    Text = "Choose Option",
+    Values = {"Option 1", "Option 2", "Option 3"},
+    Default = 1,
+    Multi = false,
+    Callback = function(Value)
+        print("Selected:", Value)
+    end
+})
+
+-- You can add more: KeyPicker, ColorPicker, Input, etc.
+
+-- ==================== SETTINGS TAB (with Theme & Save) ====================
+local SettingsTab = Tabs.Settings
+
+ThemeManager:SetLibrary(Library)
+ThemeManager:SetFolder("YourScriptName")        -- Change to your script name
+ThemeManager:ApplyToTab(SettingsTab)
+
+SaveManager:SetLibrary(Library)
+SaveManager:SetFolder("YourScriptName")
+SaveManager:BuildConfigSection(SettingsTab)
+
+-- Optional: Add a button to reload config or something
+SettingsTab:AddButton({
+    Text = "Save Current Settings",
+    Func = function()
+        SaveManager:Save()
+    end
+})
+
+-- ==================== NOTIFICATIONS (optional) ====================
+Library:Notify({
+    Title = "Loaded",
+    Content = "Your script has been successfully loaded!",
+    Duration = 5
+})
+
+-- ==================== KEYBIND TO TOGGLE UI ====================
+Library:SetWatermark("Your Script | .gg/yourgroup")   -- Optional
+
+Library.Keybind = Library:OnUnload(function()
+    -- Runs when library is unloaded
+    print("UI Unloaded")
+end)
